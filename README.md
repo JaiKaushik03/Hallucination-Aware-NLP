@@ -1,4 +1,42 @@
-# Hallucination-Aware NLP — corrected project
+# Hallucination-Aware NLP — Reproducible Question-Answering Evaluation Framework
+
+## Engineering overview
+
+A Python evaluation framework comparing generative, verified and extractive question answering on a shared evidence pipeline. It emphasizes correct scoring, reproducible inputs and explicit abstention/error reporting.
+
+**Implementation:** HotpotQA seeded sampling; MiniLM evidence ranking; GPT-2 candidate generation; RoBERTa extractive anchors; BART/NLI conflict checks; pinned revisions; per-sample checkpoints; safe structured exports and exact-match/token-F1/coverage reporting.
+
+**Evidence reviewed on 2026-11-28:** A recorded real-model **20-question seeded CPU comparison** completed without execution errors. Current audit discovered **59 tests: 57 passed and two optional tensor tests skipped**. Earlier environments reported different skip counts. Skips are not passes. The verified pipeline abstained on all 20 questions; the extractive pipeline had 10% overall exact match and 20% coverage.
+
+**Scope and attribution:** No demonstrated hallucination-reduction percentage or completed 200-question quality benchmark. This is a small evaluation and engineering artifact, not a new state-of-the-art model. Preserve original contributors **Sanskar Lohani, Aniruddha Tayade and Jai Lnu**. Candidate participation dates are Jan–May 2026; earlier source credit contains a 2025 cohort reference.
+
+### Architecture at a glance
+
+```mermaid
+flowchart LR
+  H[Seeded HotpotQA] --> R[MiniLM retrieval]
+  R --> G[Shared GPT2 candidate]
+  R --> Q[Extractive anchor and NLI checks]
+  G --> V[Verified or abstained output]
+  Q --> V
+  G --> M[Metrics and structured errors]
+  V --> M
+  M --> C[Resumable records and reports]
+```
+
+### Start and verify
+
+The detailed setup, prerequisites, screenshots, historical verification and platform-specific instructions below remain authoritative. Quick entry points:
+
+```sh
+python main.py --demo --output runs/recruiter-demo
+```
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+---
 
 ## Verified demo output
 
